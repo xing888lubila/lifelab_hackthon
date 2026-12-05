@@ -1,0 +1,124 @@
+#global-companion-panel {
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
+}
+.buddy-scaled-content {
+  zoom: var(--buddy-content-scale, 1);
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  container: buddy-content / size;
+}
+.buddy-tools { flex: none; min-width: 0; }
+.buddy-scaled-content .buddy-messages, .buddy-scaled-content .buddy-secondary { min-height: 0; overflow: auto; }
+.buddy-scaled-content .buddy-messages { overflow-anchor: none; }
+.companion-dialog .buddy-zoom-button {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  padding: 0;
+  border-radius: 9px;
+}
+.companion-dialog .buddy-zoom-button[aria-expanded=true] { color: var(--accent); border-color: var(--accent); }
+.buddy-zoom-picker {
+  position: fixed;
+  z-index: 86;
+  box-sizing: border-box;
+  overflow: auto;
+  padding: 13px 16px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line-bright);
+  border-radius: 13px;
+  box-shadow: 0 12px 38px #0005;
+  font: inherit;
+  font-size: 14px;
+}
+.buddy-zoom-heading, .buddy-zoom-footer { display: flex; align-items: center; gap: 8px; }
+.buddy-zoom-heading label { flex: 1; font-weight: 600; }
+.buddy-zoom-heading output { font-variant-numeric: tabular-nums; }
+.buddy-zoom-picker button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.buddy-zoom-picker button:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 8%,transparent); }
+.buddy-zoom-picker input { width: 100%; height: 26px; margin: 4px 0 2px; padding: 0; accent-color: var(--accent); cursor: pointer; }
+.buddy-zoom-footer { justify-content: space-between; font-size: 12px; color: var(--muted); }
+.buddy-zoom-footer button { color: var(--accent); }
+.buddy-zoom-picker :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+@media (min-width:901px) {
+  .flight-page.with-companion { --lifelab-journey-chat-width: min(var(--companion-reserved-width, 38vw), calc(100vw - 450px)); }
+}
+@container buddy-content (max-width: 375px) {
+  #global-companion-panel .buddy-header { padding: 8px 10px; gap: 6px; }
+  #global-companion-panel .buddy-header-actions { gap: 3px; }
+  #global-companion-panel .buddy-header-actions .theme-toggle > span { display: none; }
+  #global-companion-panel .buddy-header-actions button { width: 30px; height: 30px; min-height: 30px; padding: 4px; }
+  #global-companion-panel .buddy-tabs { padding: 0 9px; gap: 10px; min-height: 33px; }
+  #global-companion-panel .buddy-tabs button { padding: 7px 0; }
+  #global-companion-panel .buddy-tabs > span { display: none; }
+  #global-companion-panel :is(.buddy-scope-switch,.buddy-context,.buddy-composer) { padding: 6px 9px; }
+  #global-companion-panel .buddy-messages { padding: 12px 9px; }
+  #global-companion-panel .buddy-composer textarea { min-width: 0; }
+}
+@container buddy-content (max-width: 275px) {
+  #global-companion-panel :is(.buddy-mascot-avatar,.buddy-header p,.buddy-header h2 small,.buddy-tabs button > svg) { display: none; }
+  #global-companion-panel .buddy-header { flex-wrap: wrap; padding-inline: 6px; }
+  #global-companion-panel .buddy-header h2 { font-size: 15px !important; gap: 2px; white-space: nowrap; }
+  #global-companion-panel .buddy-tabs, #global-companion-panel .buddy-modes { justify-content: space-between; gap: 2px; }
+  #global-companion-panel .buddy-modes button { white-space: nowrap; font-size: 9px; gap: 0; padding-inline: 2px; }
+  #global-companion-panel .buddy-message { gap: 4px; }
+  #global-companion-panel .buddy-message > div { min-width: 0; max-width: calc(100% - 25px); }
+  #global-companion-panel .buddy-composer-footer { flex-wrap: wrap; row-gap: 1px; }
+  #global-companion-panel .buddy-composer-footer > small { text-align: start; }
+}
+@container buddy-content (max-width: 200px) {
+  #global-companion-panel .buddy-header-actions { gap: 1px; }
+  #global-companion-panel .buddy-header-actions button { width: 24px; height: 25px; min-height: 25px; padding: 2px; }
+  #global-companion-panel .buddy-header, #global-companion-panel .buddy-tabs { padding-inline: 4px; }
+  #global-companion-panel .buddy-scope-switch { gap: 2px; }
+  #global-companion-panel .buddy-scope-switch button { padding: 3px 4px; }
+}
+@container buddy-content (max-height: 385px) {
+  #global-companion-panel .buddy-tools { max-height: 40cqh; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  #global-companion-panel .buddy-header { padding-block: 4px; }
+  #global-companion-panel :is(.buddy-header p,.buddy-mascot-avatar,.buddy-composer-footer > small) { display: none; }
+  #global-companion-panel .buddy-tabs { min-height: 26px; }
+  #global-companion-panel :is(.buddy-tabs button,.buddy-context,.buddy-scope-switch) { padding-block: 3px; }
+  #global-companion-panel .buddy-composer { padding: 4px 7px; }
+  #global-companion-panel .buddy-composer textarea { min-height: 30px; height: 30px; }
+  #global-companion-panel .buddy-composer-footer { margin-top: 1px; }
+}
+@container buddy-content (max-height: 275px) {
+  #global-companion-panel .buddy-tools { max-height: 35cqh; }
+  #global-companion-panel .buddy-messages { padding: 4px 8px; }
+  #global-companion-panel .buddy-composer {
+    display: flex; flex-direction: column; max-height: 55cqh; overflow: auto; overscroll-behavior: contain; padding: 3px 5px;
+  }
+  #global-companion-panel .buddy-composer > div { flex-shrink: 0; }
+  #global-companion-panel .buddy-composer > div:nth-child(2) { order: -1; gap: 4px; padding: 3px; align-items: center; }
+  #global-companion-panel .buddy-composer textarea { height: 27px; min-height: 27px; }
+  #global-companion-panel .buddy-send { width: 27px; height: 27px; padding: 3px; }
+  #global-companion-panel .buddy-modes { gap: 2px; margin: 1px 0; }
+  #global-companion-panel .buddy-modes button { padding: 2px; white-space: nowrap; }
+  #global-companion-panel .buddy-web-toggle { padding: 2px 5px; font-size: 9px; line-height: 1.2; }
+}
+@media (max-width: 600px) {
+  #global-companion-panel .buddy-composer textarea { font-size: max(16px, calc(16px / var(--buddy-content-scale))) !important; }
+}

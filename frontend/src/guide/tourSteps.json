@@ -1,0 +1,79 @@
+{
+  "model-settings": {
+    "target": "[data-tour-target=\"model-settings\"]",
+    "title": "查看模型设置",
+    "body": "第一次探索前，点这里确认模型是否已连接。页面提示需要 API Key 时，可以在这里添加。"
+  },
+  "question-templates": {
+    "target": "[data-tour-target=\"question-templates\"]",
+    "title": "选一个问题模板",
+    "body": "可以试点一个方向，草稿会填入输入框。你可以把方括号里的提示换成自己的情况。",
+    "allowInteraction": true
+  },
+  "question": {
+    "target": "[data-tour-target=\"question\"]",
+    "title": "写下你的情况",
+    "body": "试着写下你现在的背景、正在考虑的选择，以及时间或预算上的限制。这里输入的草稿会保留。",
+    "allowInteraction": true
+  },
+  "start-exploration": {
+    "target": "[data-tour-target=\"start-exploration\"]",
+    "title": "从问题出发",
+    "body": "结束教程后，点「开始探索」或使用输入框里的快捷键，查找相关经历和来源。检索完成后，可以继续选择人生路径。"
+  },
+  "galaxy-preview": {
+    "target": "[data-tour=\"galaxy-preview\"]",
+    "title": "试选一个星系",
+    "body": "点一下这个星系，看看从出发点通向它的航迹。航线建议也会一起更新。",
+    "allowInteraction": true
+  },
+  "galaxy-compare": {
+    "target": "[data-tour=\"galaxy-compare\"]",
+    "title": "并排对比航线",
+    "body": "点开对比表，可以一起看各条航线的预计投入、适合条件和规划依据。",
+    "allowInteraction": true
+  },
+  "galaxy-approach": {
+    "target": "[data-tour=\"galaxy-approach\"]",
+    "title": "看看这条路怎么走",
+    "body": "从「怎么出发」开始往下读，分别看看投入、困难和适合条件，再决定它是否适合你。"
+  },
+  "galaxy-depart": {
+    "target": "[data-tour=\"galaxy-depart\"]",
+    "title": "选好后再出发",
+    "body": "结束导览后，点这里开始飞行。所选路线规划好就会进入任务页，其他候选路线会在后台继续准备。"
+  },
+  "mission-stages": {
+    "target": "[data-tour=\"mission-stages\"]",
+    "title": "找到你所在的阶段",
+    "body": "每颗星球对应一个阶段。点阶段名称能预览它的目标和任务，当前进度会保留。",
+    "allowInteraction": true
+  },
+  "mission-advance": {
+    "target": "[data-tour=\"mission-advance\"]",
+    "title": "从当前阶段前往下一站",
+    "body": "当前阶段的行动都已完成或跳过后，这里就能登舱。走到最后一站，可以在这里结束这段探索。"
+  },
+  "mission-object": {
+    "target": "[data-tour=\"mission-object\"]",
+    "title": "打开星球上的行动",
+    "body": "试着点这个物件，在行动面板查看要做什么、会留下什么成果，以及怎样算完成。",
+    "allowInteraction": true
+  },
+  "mission-task": {
+    "target": "[data-tour=\"mission-task\"]",
+    "title": "记录你的行动",
+    "body": "点行动标题可以展开或收起详情。实际做完后可在详情里确认完成，遇到困难也可以记录或求助。",
+    "allowInteraction": true
+  },
+  "mission-criteria": {
+    "target": "[data-tour=\"mission-criteria\"]",
+    "title": "先看这一站的目标",
+    "body": "「抵达的标志」说明这个阶段希望取得的成果，可以用它判断自己已经走到了哪里。"
+  },
+  "mission-expand": {
+    "target": "[data-tour=\"mission-expand\"]",
+    "title": "查看这颗星球上的行动",
+    "body": "后续阶段会在后台准备。想先查看这一站，可以结束导览后点这里优先准备。"
+  }
+}

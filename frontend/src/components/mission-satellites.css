@@ -1,0 +1,82 @@
+.space-map-column { container: mission-map / inline-size }
+.flight-viewport {
+  --orbit-x: 44%; --orbit-y: 47%;
+  --orbit-rx: 31.5%; --orbit-ry: 24%;
+}
+@container mission-map (min-width: 500px) {
+  .flight-viewport { --orbit-ry: 28% }
+}
+@container mission-map (min-width: 610px) {
+  .flight-viewport { --orbit-rx: 33%; --orbit-ry: 31% }
+}
+.flight-viewport .flight-orbits ellipse {
+  cx: var(--orbit-x); cy: var(--orbit-y); rx: var(--orbit-rx); ry: var(--orbit-ry);
+}
+.flight-viewport .flight-orbits ellipse + ellipse {
+  rx: calc(var(--orbit-rx) - 5%); ry: calc(var(--orbit-ry) - 4%);
+}
+.flight-viewport .mission-satellites {
+  /* Each satellite shares the planet's stacking context so its silhouette can occlude the far arc. */
+  position: absolute; inset: 0; pointer-events: none; --orbit-period: 156s;
+}
+.flight-viewport .mission-satellites .flight-artifact {
+  left: calc(var(--orbit-x) + var(--orbit-rx) * var(--rest-cos));
+  top: calc(var(--orbit-y) + var(--orbit-ry) * var(--rest-sin));
+  transform: translate(-50%, -42%); pointer-events: auto;
+  z-index: var(--rest-layer);
+}
+.flight-viewport .flight-artifact-index { font-size: 1rem; color: #e6f6fd }
+.flight-viewport .flight-artifact.is-lit .flight-artifact-index { color: #ffe9a8 }
+
+@supports (offset-path: ellipse(30% 20% at 50% 50%)) {
+  .flight-viewport .mission-satellites .flight-artifact {
+    left: 0; top: 0; transform: none;
+    offset-path: ellipse(var(--orbit-rx) var(--orbit-ry) at var(--orbit-x) var(--orbit-y));
+    offset-distance: calc(var(--orbit-phase) * 100%);
+    offset-anchor: 50% 42%; offset-rotate: 0deg;
+    animation-name: mission-satellite-orbit, mission-satellite-depth;
+    animation-duration: var(--orbit-period);
+    animation-timing-function: linear, step-end;
+    animation-delay: calc(-1 * var(--orbit-phase) * var(--orbit-period));
+    animation-iteration-count: infinite;
+  }
+  @keyframes mission-satellite-orbit {
+    from { offset-distance: 0% }
+    to { offset-distance: 100% }
+  }
+  /* The ellipse starts on the right and runs clockwise. The planet is on layer 1. */
+  @keyframes mission-satellite-depth {
+    0%, 100% { z-index: 3 }
+    50% { z-index: 0 }
+  }
+  .flight-viewport.is-paused .mission-satellites .flight-artifact,
+  .mission-satellites:focus-within .flight-artifact,
+  .mission-satellites:has(.flight-artifact:active) .flight-artifact,
+  .mission-satellites[data-collecting] .flight-artifact,
+  body:has([data-tour-overlay="mission"]) .mission-satellites .flight-artifact {
+    animation-play-state: paused;
+  }
+  @media (hover: hover) {
+    .mission-satellites:has(.flight-artifact:hover) .flight-artifact { animation-play-state: paused }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flight-viewport .mission-satellites .flight-artifact { animation-play-state: paused }
+  }
+}
+.flight-viewport .flight-buddy-zone {
+  left: auto; top: auto; right: 2%; bottom: max(6%, 38px); transform: none;
+  width: clamp(88px, 16.5%, 148px); height: auto; aspect-ratio: .9;
+}
+.flight-viewport .flight-buddy img { width: 92%; height: 81%; object-fit: contain }
+@media (max-width: 600px) {
+  .flight-viewport .flight-scene-footer small { display: none }
+}
+@media (max-width: 1150px) {
+  .flight-viewport .flight-buddy-zone { bottom: 2% }
+}
+@media (max-width: 360px) {
+  .flight-viewport .mission-satellites .flight-artifact { width: 58px; height: 68px }
+  .mission-satellites .flight-artifact .artifact-art { width: 54px; height: 54px }
+  .flight-viewport .flight-buddy-zone { width: 80px; right: 3% }
+  .flight-viewport .flight-buddy > span { gap: 3px; padding-inline: 4px }
+}

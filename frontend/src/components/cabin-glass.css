@@ -1,0 +1,78 @@
+/* The cockpit and companion use the same tinted glass over the live scene. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media (not (prefers-reduced-transparency: reduce)) and (not (prefers-contrast: more)) and (not (forced-colors: active)) {
+    :is(.station-cabin-home, #global-companion-panel) {
+      --glass-tint: 10 28 44;
+      --glass-reflection: 192 234 255;
+      --glass-edge: rgb(183 224 246 / 48%);
+      --glass-rim: rgb(220 247 255 / 54%);
+      --glass-well: rgb(5 21 36 / 32%);
+      --glass-band: rgb(16 37 55 / 36%);
+      --glass-shadow: rgb(2 11 22 / 36%);
+    }
+    html[data-theme=light] :is(.station-cabin-home, #global-companion-panel) {
+      --glass-tint: 225 240 248;
+      --glass-reflection: 255 255 255;
+      --glass-edge: rgb(103 145 167 / 58%);
+      --glass-rim: rgb(255 255 255 / 88%);
+      --glass-well: rgb(245 251 255 / 30%);
+      --glass-band: rgb(213 234 245 / 48%);
+      --glass-shadow: rgb(36 62 82 / 19%);
+    }
+    html[data-theme] .station-cabin-home {
+      --cabin-pane: linear-gradient(120deg, rgb(var(--glass-reflection) / 14%), transparent 32%, rgb(var(--glass-reflection) / 5%) 70%, transparent),
+        linear-gradient(105deg, rgb(var(--glass-tint) / 66%), rgb(var(--glass-tint) / 51%));
+      --cabin-band: linear-gradient(100deg, var(--glass-band), transparent 88%);
+      --cabin-field: linear-gradient(105deg, var(--glass-well), transparent);
+      --cabin-frost: blur(17px) saturate(1.32);
+    }
+    html[data-theme=light] .station-cabin-home {
+      --cabin-pane: linear-gradient(117deg, rgb(255 255 255 / 24%), transparent 38%, rgb(255 255 255 / 8%) 73%, transparent),
+        linear-gradient(105deg, rgb(var(--glass-tint) / 76%), rgb(var(--glass-tint) / 65%));
+    }
+    html[data-theme] .station-cabin-home .station-console {
+      --cabin-pane: linear-gradient(120deg, rgb(var(--glass-reflection) / 13%), transparent 35%),
+        linear-gradient(105deg, rgb(var(--glass-tint) / 57%), rgb(var(--glass-tint) / 34%) 74%, rgb(var(--glass-tint) / 49%));
+      border-color: var(--glass-edge);
+      box-shadow: inset 0 1px var(--glass-rim), inset 1px 0 rgb(var(--glass-reflection) / 22%), inset -1px -1px rgb(var(--glass-reflection) / 24%), 0 8px 27px var(--glass-shadow);
+    }
+    html[data-theme=light] .station-cabin-home .station-console {
+      --cabin-pane: linear-gradient(118deg, rgb(255 255 255 / 20%), transparent 36%),
+        linear-gradient(105deg, rgb(var(--glass-tint) / 70%), rgb(var(--glass-tint) / 47%) 72%, rgb(var(--glass-tint) / 65%));
+      --cabin-band: linear-gradient(95deg, var(--glass-band), transparent 46%, transparent 64%, rgb(239 250 255 / 53%));
+    }
+    html[data-theme] .station-cabin-home .station-console:focus-within {
+      border-color: var(--cabin-accent);
+      box-shadow: inset 0 1px var(--glass-rim), inset 1px 0 rgb(var(--glass-reflection) / 30%), 0 0 16px rgb(93 211 229 / 14%), 0 8px 27px var(--glass-shadow);
+    }
+    /* Reuse the original etched bevel and its pointer-positioned reflection. */
+    .station-shell .station-cabin-home .station-console::before,
+    .station-shell .station-cabin-home .station-console::after { content: ''; }
+    .station-shell .station-cabin-home .station-console::before {
+      background: radial-gradient(ellipse at var(--glass-x) var(--glass-y), rgb(var(--glass-reflection) / 14%), transparent 55%),
+        linear-gradient(116deg, transparent 12%, rgb(var(--glass-reflection) / 6%) 12.2%, transparent 20%, transparent 54%, rgb(var(--glass-reflection) / 6%) 54.3%, transparent 67%);
+    }
+    html[data-theme] .station-shell .station-cabin-home :is(.station-buddy-greeting,.station-examples > button,.station-buddy-info) {
+      border-color: var(--glass-edge);
+      box-shadow: inset 0 1px var(--glass-rim), inset 0 -1px rgb(var(--glass-reflection) / 14%), 0 5px 17px var(--glass-shadow);
+    }
+    html[data-theme] .station-shell .station-cabin-home .station-buddy-greeting {
+      background: linear-gradient(115deg, rgb(117 227 241 / 19%), rgb(170 159 226 / 16%) 54%, rgb(245 183 210 / 11%)), var(--cabin-pane);
+    }
+    html[data-theme] #global-companion-panel {
+      background: radial-gradient(ellipse at 0 0, rgb(var(--glass-reflection) / 15%), transparent 49%),
+        linear-gradient(116deg, rgb(var(--glass-tint) / 75%), rgb(var(--glass-tint) / 66%) 70%, rgb(var(--glass-tint) / 77%));
+      -webkit-backdrop-filter: blur(21px) saturate(1.26);
+      backdrop-filter: blur(21px) saturate(1.26);
+      border-color: var(--glass-edge);
+      box-shadow: inset 0 1px var(--glass-rim), inset 1px 0 rgb(var(--glass-reflection) / 25%), inset -1px -1px rgb(var(--glass-reflection) / 17%), 0 20px 72px var(--glass-shadow);
+    }
+    #global-companion-panel :is(.buddy-header,.buddy-composer) {
+      background: linear-gradient(112deg, rgb(var(--glass-reflection) / 10%), transparent 62%), var(--glass-band);
+    }
+    #global-companion-panel .buddy-composer > div:nth-child(2) {
+      background: var(--glass-well);
+      box-shadow: inset 0 1px 3px var(--glass-shadow), 0 1px rgb(var(--glass-reflection) / 14%);
+    }
+  }
+}

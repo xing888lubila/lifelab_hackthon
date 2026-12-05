@@ -1,0 +1,142 @@
+button.page-tour-replay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .42rem;
+  min-height: 38px;
+  padding: .38rem .75rem;
+  border: 1px solid var(--line-bright, #466477);
+  border-radius: .55rem;
+  background: var(--surface, #132334);
+  color: var(--text-secondary, #d3e3ed);
+  font: inherit;
+  font-size: .9375rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+}
+button.page-tour-replay:hover { border-color: var(--accent, #82cfc9); color: var(--text, #f1f6f8) }
+/* The home guide is an action beside the welcome heading, including on small screens. */
+.station-intro-tools button[data-tour-replay="home"] {
+  min-height: 44px; padding-inline: .9rem; gap: .48rem;
+  background: #b0eeeb; border: 1px solid #b0eeeb; color: #123539;
+  font-size: 1rem; font-weight: 650;
+}
+html[data-theme="light"] .station-intro-tools button[data-tour-replay="home"] {
+  background: #125763; border-color: #125763; color: #fff;
+}
+.station-intro-tools button[data-tour-replay="home"]:hover { text-decoration: underline; text-underline-offset: .18em }
+.station-intro-tools button[data-tour-replay="home"] svg { width: 20px; height: 20px }
+/* The switcher scrolls while its tutorial stays aligned to viewport coordinates. */
+dialog.space-dialog-guided { animation: none }
+.space-dialog-guided > header { gap: .6rem }
+.space-dialog-guided > header > h2 { flex: 1; min-width: 0 }
+.flight-page .space-dialog-guided > header > .page-tour-replay { min-height: 38px; font-size: .9375rem }
+.page-tour-layer {
+  --guide-ring: #8af2db;
+  --guide-paper: #122333;
+  --guide-ink: #f2f7fc;
+  --guide-body: #d3e4ec;
+  --guide-muted: #b4ccd6;
+  --guide-line: #3c5869;
+  --guide-action: #9ae8d9;
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  isolation: isolate;
+  pointer-events: none;
+  color-scheme: dark;
+  font-family: inherit;
+}
+html[data-theme=light] .page-tour-layer {
+  --guide-ring: #116d75;
+  --guide-paper: #f7fbfe;
+  --guide-ink: #142f40;
+  --guide-body: #2e4a5d;
+  --guide-muted: #435f71;
+  --guide-line: #bbd0dc;
+  --guide-action: #94dfd3;
+  color-scheme: light;
+}
+.page-tour-scrim { position: absolute; inset: 0; background: rgb(4 11 22 / 58%); pointer-events: auto }
+.page-tour-highlight, .page-tour-practice, .page-tour-card { position: absolute; box-sizing: border-box }
+.page-tour-highlight {
+  border: 2px solid var(--guide-ring);
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px rgb(4 17 29 / 76%), 0 0 17px rgb(119 239 222 / 40%);
+}
+:is(.page-tour-layer, .space-dialog .page-tour-layer) button.page-tour-practice {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.page-tour-card {
+  z-index: 1;
+  pointer-events: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 20px 18px;
+  border: 1px solid var(--guide-line);
+  border-radius: 14px;
+  box-shadow: 0 9px 42px rgb(0 8 20 / 45%);
+  background: var(--guide-paper);
+  color: var(--guide-ink);
+  font-size: 16px;
+  line-height: 1.55;
+  text-align: left;
+  outline: none;
+}
+.page-tour-card header, .page-tour-card footer {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+.page-tour-card header span { color: var(--guide-muted); font-size: .875rem; font-weight: 600; line-height: 1.45 }
+div.page-tour-layer .page-tour-card h2 { margin: 8px 0 5px; color: var(--guide-ink); font: inherit; font-size: 1.25rem; font-weight: 650; line-height: 1.45 }
+.page-tour-card p { margin: 0; color: var(--guide-body); line-height: 1.65; overflow-wrap: anywhere }
+.page-tour-card footer { margin-top: 17px; padding-top: 12px; border-top: 1px solid var(--guide-line) }
+div.page-tour-layer .page-tour-card button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 40px;
+  padding: .34rem .65rem;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--guide-body);
+  cursor: pointer;
+  font: inherit;
+  font-size: .9375rem;
+  line-height: 1.35;
+}
+div.page-tour-layer .page-tour-card .page-tour-skip { min-height: 34px; margin: -4px -6px -4px 0; color: var(--guide-muted) }
+div.page-tour-layer .page-tour-card .page-tour-back { margin-left: -6px }
+div.page-tour-layer .page-tour-card .page-tour-next { padding-inline: .88rem; background: var(--guide-action); color: #113630; font-weight: 650 }
+div.page-tour-layer .page-tour-card button:hover:not(:disabled) { text-decoration: underline; text-underline-offset: .17em }
+div.page-tour-layer .page-tour-card button:disabled { opacity: .52; cursor: default }
+button.page-tour-replay:focus-visible, div.page-tour-layer .page-tour-card button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px }
+@media (max-width: 540px) {
+  .page-tour-card { padding: 13px 16px 14px }
+  div.page-tour-layer .page-tour-card h2 { margin-top: 5px; font-size: 1.125rem }
+  .page-tour-card footer { margin-top: 11px; padding-top: 8px }
+  div.page-tour-layer .page-tour-card button { min-height: 44px }
+  div.page-tour-layer .page-tour-card .page-tour-skip { min-height: 40px }
+}
+@media (forced-colors: active) {
+  .page-tour-highlight, .page-tour-card, .page-tour-next { border: 2px solid Highlight }
+}

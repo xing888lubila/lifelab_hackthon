@@ -1,0 +1,82 @@
+/* Reading surfaces shared by route planning, mission tools and their dialogs. */
+.flight-page .space-dialog-body {
+  color: var(--text-secondary); font-size: 1.0625rem; line-height: 1.75; overflow-wrap: anywhere;
+}
+.space-dialog > header > h2 {
+  font-size: clamp(1.25rem, 1.7vw, 1.55rem); font-weight: 630; line-height: 1.45; color: var(--text);
+}
+.route-basis-detail { max-width: 74ch; margin-inline: auto; }
+.route-basis-detail p, .space-dialog .route-basis-detail blockquote { margin: 0; line-height: 1.75; }
+.route-basis-detail .basis-explanation { color: var(--text); font-size: 1.125rem; }
+.basis-validation { margin-block: 1.25rem; border-inline-start: 3px solid var(--reading-accent); padding-inline-start: 1rem; }
+.space-dialog .basis-validation h3 { margin: 0 0 .3rem; font-size: 1rem; font-weight: 650; color: var(--reading-accent); }
+.basis-citation {
+  margin: 1rem 0 0; padding: 1rem 1.2rem;
+  background: color-mix(in srgb, var(--reading-accent) 5%, var(--reading-panel));
+  border-inline-start: 3px solid color-mix(in srgb, var(--reading-accent) 72%, transparent);
+}
+.space-dialog .basis-citation blockquote {
+  padding: 0; border: 0; background: transparent; font-size: 1.125rem; color: var(--text);
+}
+.basis-citation figcaption { font-size: 1rem; color: var(--text-secondary); margin-block-start: .45rem; }
+.basis-citation figcaption a, .experience-dialog blockquote a {
+  display: inline-block; margin-block-start: .6rem; font-size: 1rem;
+  color: var(--reading-accent); text-decoration: underline; text-underline-offset: .2em;
+}
+.flight-page :is(.space-clarify > p,.space-loading p,.space-heading p,.space-limitations p,.growth-work-list p,.growth-empty p,.revision-stage p,.unexpanded p),
+.flight-page .experience-dialog blockquote {
+  font-size: 1.0625rem; line-height: 1.75; color: var(--text-secondary);
+}
+.flight-page :is(.space-clarify label,.space-custom label,.version-row,.path-events strong,.growth-work-list strong,.flight-stage-rail strong,.map-caption) {
+  font-size: 1.0625rem; line-height: 1.5; color: var(--text);
+}
+.flight-page :is(.space-heading-actions button,.dialog-actions button,.space-custom button,.saved-custom-routes button,.unexpanded button,.space-clarify button,.space-dialog-body > form button,.experience-dialog button,.space-error,.journey-toast) { font-size: 1rem; }
+.flight-page :is(.space-clarify small,.space-muted,.space-status,.space-status > button,.space-limitations summary,.growth-disclaimer,.growth-empty small,.version-row small,.path-events small,.path-events summary,.experience-dialog small,.map-caption small,.flight-stage-rail small,.space-eyebrow) {
+  color: var(--muted); font-size: .9375rem; line-height: 1.55;
+}
+.flight-page .path-events pre { font-size: .875rem; line-height: 1.65; color: var(--text-secondary); }
+.flight-page :is(.space-clarify,.space-custom,.space-dialog-body) :is(input:not([type=checkbox]),textarea,select) {
+  font-size: 1rem; line-height: 1.6; color: var(--text); background: var(--reading-panel);
+}
+.flight-page :is(.space-clarify,.space-custom,.space-dialog-body) :is(input,textarea)::placeholder {
+  color: var(--muted); opacity: 1;
+}
+.flight-page .space-clarify :focus-visible, .space-dialog-body :is(input,textarea,select):focus-visible { outline: 2px solid var(--reading-accent); outline-offset: 2px; }
+.flight-page .space-clarify label { font-weight: 600; }
+.flight-page .space-clarify label :is(small,textarea) { font-weight: 400; }
+.flight-page .space-clarify { background: var(--reading-panel); }
+.flight-page .space-status { height: auto; min-height: 38px; padding-block: .35rem; }
+.flight-page .space-nav nav button { font-size: 1rem; color: var(--text-secondary); }
+.flight-page .space-nav nav button.active { color: var(--text); }
+.flight-page .space-nav-actions :is(.theme-toggle,.account-controls) { font-size: .9375rem; }
+.flight-page .space-nav nav { min-width: 0; }
+.flight-page .stage-rail-node { font-size: .9375rem; }
+.flight-page .flight-stage-rail > button > span:last-child { min-width: 0; }
+.flight-page .flight-scene-heading .flight-eyebrow, .flight-page .flight-scene-footer :is(span,small), .flight-page .flight-unexplored small {
+  font-size: .9375rem; line-height: 1.4; color: #c8dce9; opacity: 1;
+}
+.flight-page .flight-scene-heading strong { font-size: 1.0625rem; color: #eff8fc; }
+.flight-page .flight-buddy > span { font-size: .875rem; color: #edf8fc; }
+.transfer-journey .transfer-journey-tag, .transfer-journey .transfer-world-label, .transfer-journey footer { font-size: .9375rem; }
+.transfer-journey header p, .transfer-journey footer button { font-size: 1rem; }
+@media (min-width: 901px) {
+  .flight-page:not(.with-companion) .space-nav { height: auto; min-height: 74px; flex-wrap: wrap; padding-block: .5rem; }
+  .flight-page:not(.with-companion) .space-back { font-size: .9375rem; }
+}
+@media (max-width: 600px) {
+  .flight-page .space-nav nav { gap: .9rem; }
+  .flight-page .space-nav nav button { font-size: .9375rem; }
+  .flight-page .space-status { gap: .25rem .75rem; }
+  .flight-page .space-clarify { margin: 20px 14px; padding: 20px; }
+  .space-dialog > header { flex-wrap: wrap; gap: .5rem; }
+}
+
+.growth-universe .growth-star { max-width: 22%; white-space: normal; overflow-wrap: anywhere; line-height: 1.45; }
+@media (max-width: 650px) {
+  .growth-universe:has(.growth-star) {
+    display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: start; gap: 1rem .35rem;
+    aspect-ratio: auto; min-height: 0; padding: 1rem 0;
+  }
+  .growth-universe:has(.growth-star) > svg { display: none; }
+  .growth-universe .growth-star { position: static; transform: none; max-width: 100%; }
+}

@@ -1,0 +1,146 @@
+.retrieval-run {
+  --run-body: 1.0625rem;
+  --run-control: 1rem;
+  --run-note: .9375rem;
+  --run-warning: #f0cf94;
+  --run-error: #ffc1ae;
+  min-width: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+html[data-theme="light"] .retrieval-run {
+  --run-warning: #765015;
+  --run-error: #973f2e;
+}
+.retrieval-run .journey-steps li > span {
+  width: 1.85rem; height: 1.85rem;
+  font-size: .875rem;
+  color: var(--muted); border-color: var(--line-bright);
+}
+.retrieval-run .journey-steps .is-current,
+.retrieval-run .journey-steps .is-current > span { color: var(--reading-accent); }
+.retrieval-run .trace-launch { color: var(--text-secondary); }
+.retrieval-run .trace-launch > span { font-size: var(--run-note); color: var(--muted); }
+.retrieval-run .run-workspace .run-signal-bar button,
+.retrieval-run .run-workspace .run-meta button { min-height: 2.5rem; font-size: var(--run-control); }
+.retrieval-run .run-signal-bar button { color: var(--reading-accent); }
+.retrieval-run .run-meta button { color: var(--run-warning); }
+.retrieval-run .run-title-row :where(.status:not(.status-running)) {
+  color: var(--reading-accent); background: var(--reading-panel); border-color: var(--line-bright);
+}
+.retrieval-run .run-title-row .status-awaiting_input { color: var(--run-warning); }
+.retrieval-run .run-title-row .status-failed { color: var(--run-error); }
+.retrieval-run .run-title-row .status-cancelled { color: var(--muted); }
+.retrieval-run :is(.run-title-row .eyebrow,.analysis-statistics strong,.section-heading h2,.report-summary h2,.collecting h3,.case-card h3) { color: var(--text); }
+.retrieval-run :is(.analysis-statistics > p,.match-distant,.case-differences) { color: var(--run-warning); }
+.retrieval-run .section-heading { flex-wrap: wrap; gap: .3rem 1rem; }
+.retrieval-run :is(.page-loading,.error-banner,.inline-error) { font-size: var(--run-control); }
+.retrieval-run .page-loading { color: var(--text-secondary); }
+.retrieval-run :is(.error-banner,.inline-error,.trace-error .trace-marker) { color: var(--run-error); }
+.retrieval-run .page-loading .ui-button { font-size: var(--run-control); }
+
+.retrieval-run .clarification {
+  background: var(--reading-panel); border-color: var(--line-bright);
+}
+.retrieval-run .clarification-icon { color: var(--reading-accent); }
+.retrieval-run .clarification h2,
+.retrieval-run .evidence-drawer h2,
+.retrieval-run .space-dialog > header h2 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.45; color: var(--text); font-weight: 600;
+}
+.retrieval-run .clarification label {
+  color: var(--text); font-size: var(--run-body); font-weight: 600; line-height: 1.7;
+}
+.retrieval-run .clarification label small {
+  color: var(--text-secondary); font-size: var(--run-note); font-weight: 400; line-height: 1.65;
+  margin-block: .35rem .65rem;
+}
+.retrieval-run .clarification textarea {
+  background: var(--surface); color: var(--text);
+  border-color: color-mix(in srgb,var(--muted) 64%,var(--surface));
+  font: inherit; font-weight: 400; min-height: 6rem;
+}
+.retrieval-run .clarification textarea::placeholder { color: var(--muted); opacity: 1; }
+.retrieval-run .clarification .ui-primary {
+  font-size: var(--run-control); background: var(--reading-button); color: var(--reading-button-ink);
+}
+.retrieval-run .clarification .ui-primary:disabled {
+  opacity: 1; background: var(--surface); color: var(--muted); border: 1px dashed var(--line-bright); box-shadow: none;
+}
+html[data-theme="light"] .retrieval-run .clarification .ui-primary:disabled {
+  background: var(--surface) !important; color: var(--muted) !important; border-color: var(--line-bright) !important;
+}
+.companion-clarification-notice .clarify-notice-description { font-size: .9375rem; line-height: 1.7; }
+html[data-theme="light"] .companion-clarification-notice .clarify-notice-description { color: var(--text-secondary); }
+
+.retrieval-run :is(.case-card,.coverage-list) { background: var(--reading-panel); }
+.retrieval-run .case-source { font-size: var(--run-note); color: var(--text-secondary); flex-wrap: wrap; }
+.retrieval-run .zhihu-symbol { color: var(--reading-accent); flex-shrink: 0; }
+.retrieval-run :is(.source-nature,.case-score small,.case-match,.coverage-state,.coverage-state small,.gaps-section > div > span) {
+  font-size: var(--run-note); color: var(--muted);
+}
+.retrieval-run .case-score { color: var(--text-secondary); }
+.retrieval-run :is(.case-score strong,.coverage-clear,.match-close) { color: var(--reading-accent); }
+.retrieval-run :is(.coverage-partial,.match-distant) { color: var(--run-warning); }
+.retrieval-run .case-footer { flex-wrap: wrap; }
+.retrieval-run .cases-section :is(.case-footer > button,.case-footer > a,.match-details summary,.more-cases) {
+  color: var(--reading-accent); font-size: var(--run-control);
+}
+.retrieval-run :is(.case-footer > button,.case-footer > a) { min-height: 2.5rem; }
+.retrieval-run :is(.match-dimension strong,.evidence-field h3,.budget-strip > div > span) {
+  font-size: var(--run-control); color: var(--text); font-weight: 550;
+}
+.retrieval-run .match-dimension strong > span { font-size: var(--run-note); color: var(--muted); font-weight: 400; }
+.retrieval-run :is(.match-dimension p,.coverage-list > div,.gaps-section > div,.evidence-field p) {
+  font-size: var(--run-body); color: var(--text-secondary); line-height: 1.7;
+}
+.retrieval-run .gaps-section h2,
+.retrieval-run .score-evidence h3 { font-size: 1.125rem; color: var(--text); font-weight: 550; }
+
+.drawer-overlay.retrieval-run { z-index: 100; }
+.retrieval-run .evidence-drawer { background: var(--reading-panel); color: var(--text); }
+.retrieval-run :is(.drawer-heading > span,.panel-heading > span) {
+  font-size: 1.125rem; color: var(--text); font-weight: 550;
+}
+.retrieval-run :is(.evidence-drawer .muted,.panel-heading > small,.budget-strip small,.trace-event time,.trace-numbers) {
+  font-size: var(--run-note); color: var(--muted);
+}
+.retrieval-run :is(.evidence-field blockquote,.score-evidence blockquote) {
+  background: var(--surface); border-color: var(--reading-accent); color: var(--text);
+  font-size: var(--run-body); line-height: 1.75;
+}
+.retrieval-run :is(.evidence-field a,.source-link,.trace-sources a) {
+  font-size: var(--run-control); color: var(--reading-accent); line-height: 1.65;
+}
+.retrieval-run :is(.evidence-field a,.source-link,.trace-sources a) svg { flex: none; }
+.retrieval-run :is(.evidence-drawer .ui-button,.space-dialog > header button) { min-width: 2.75rem; min-height: 2.75rem; }
+.retrieval-run .trace-panel { color: var(--text-secondary); }
+.retrieval-run .budget-strip { flex-wrap: wrap; }
+.retrieval-run .budget-strip strong { color: var(--text); font-variant-numeric: tabular-nums; }
+.retrieval-run .trace-event summary {
+  font-size: var(--run-control); color: var(--text); line-height: 1.65;
+}
+.retrieval-run .trace-event time { flex: none; font-variant-numeric: tabular-nums; }
+.retrieval-run .trace-detail {
+  font-size: var(--run-body); color: var(--text-secondary); background: var(--reading-panel); line-height: 1.7;
+}
+.retrieval-run :is(.trace-detail p > span,.trace-event summary > svg) { color: var(--muted); }
+.retrieval-run .trace-marker, .retrieval-run .trace-detail .query-text { color: var(--reading-accent); }
+.retrieval-run :is(.trace-bottom,.trace-loading,.connection-note) {
+  color: var(--text-secondary); font-size: var(--run-note); line-height: 1.65;
+}
+.retrieval-run :is(.trace-bottom,.connection-note) > svg { flex-shrink: 0; }
+.retrieval-run :focus-visible { outline-color: var(--reading-accent); }
+
+.shared-experience section p { color: var(--text-secondary); font-size: 1.0625rem; line-height: 1.75; overflow-wrap: anywhere; }
+.shared-experience section h2 { color: var(--text); font-size: 1.1875rem; font-weight: 600; }
+.shared-experience > p { color: var(--muted); font-size: .9375rem; }
+.shared-experience :is(.experience-actions a,.experience-actions button), .shared-experience > a { color: var(--reading-accent); font-size: 1rem; }
+
+@media (max-width: 700px) {
+  .retrieval-run .journey-steps { flex-wrap: wrap; gap: .5rem 1rem; }
+  .retrieval-run .journey-steps li:not(:last-child)::after { content: none; }
+  .retrieval-run .case-fact { grid-template-columns: 4.5em minmax(0,1fr); }
+  .retrieval-run .gaps-section > div { align-items: start; }
+  .retrieval-run .gaps-section > div > span { white-space: normal; }
+}

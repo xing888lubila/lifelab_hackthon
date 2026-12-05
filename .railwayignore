@@ -1,0 +1,15 @@
+.git/
+.env*
+.data/
+.venv/
+data/
+node_modules/
+__pycache__/
+*.db*
+*.sqlite*
+*.pem
+*.key
+*.log
+frontend/dist/
+frontend/public/station/exoplanets/
+tests/
